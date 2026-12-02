@@ -5,6 +5,19 @@
   ],
   "packageRules" : [
     {
+      "description": "velnor-workflow owns these generated workflows; update their source configuration instead of the generated files.",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [
+        ".github/workflows/ci-main.yml",
+        ".github/workflows/ci-policy.yml",
+        ".github/workflows/ci-pr.yml",
+        ".github/workflows/ci-unit-gradle.yml",
+        ".github/workflows/maintenance.yml",
+        ".github/workflows/nightly.yml"
+      ],
+      "enabled": false
+    },
+    {
       "matchPackageNames": ["com.graphql-java:{/,}**"],
       "allowedVersions": "/^[0-9]+\\.[0-9]+(\\.[0-9]+)?$/"
     }
